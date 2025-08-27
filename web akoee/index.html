@@ -1,0 +1,123 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Casual Web Page</title>
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      margin: 40px;
+      background: #f8f9fa;
+      color: #222;
+    }
+    .container {
+      max-width: 600px;
+      margin: auto;
+      padding: 32px;
+      background: #fff;
+      border-radius: 12px;
+      box-shadow: 0 2px 8px rgba(0,0,0,0.04);
+    }
+    h1 {
+      font-size: 2em;
+      margin-bottom: 0.5em;
+    }
+    p {
+      font-size: 1.2em;
+      margin-bottom: 1em;
+    }
+    .main-image {
+      max-width: 100%;
+      border-radius: 8px;
+      margin-bottom: 1em;
+      box-shadow: 0 2px 8px rgba(0,0,0,0.08);
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <h1>halo, sayangku!</h1>
+    <img src="sayangg.jpg" alt="cantiknya akuu" class="main-image">
+    <p>ini web pertama ku yang aku kerjain setelah belajar 1-2 jam,
+hope u like my new web. and also ini aku buat untuk minta maaf... karna belajar coding
+malah buat aku ga fokus sama kamu yang lagi good mood.. i love u, my forever Beyla.</p>
+ <h2>Our romantic photo</h2>
+<div id="slideshow" style="position:relative; width:100%; max-width:400px; margin:auto; height:340px;">
+  <div class="polaroid-slide active" style="transform:rotate(-5deg);">
+    <img src="photo1.jpg" alt="Mwaaa" class="polaroid-img" />
+    <div class="polaroid-caption">my favorite photo</div>
+  </div>
+  <div class="polaroid-slide" style="transform:rotate(4deg);">
+    <img src="photo2.jpg" alt="Mr diy moment" class="polaroid-img" />
+    <div class="polaroid-caption">idk why u love this photo lol</div>
+  </div>
+  <div class="polaroid-slide" style="transform:rotate(-8deg);">
+    <img src="photo3.jpg" alt="damnnn" class="polaroid-img" />
+    <div class="polaroid-caption">uuuUUUuuu</div>
+  </div>
+</div>
+<style>
+@import url('https://fonts.googleapis.com/css2?family=Pacifico&display=swap');
+#slideshow {
+  position: relative;
+  height: 340px;
+  overflow: hidden;
+}
+.polaroid-slide {
+  position: absolute;
+  left: 0; top: 0;
+  width: 100%;
+  height: 100%;
+  display: none;
+  justify-content: center;
+  align-items: flex-start;
+  flex-direction: column;
+}
+.polaroid-slide.active {
+  display: flex;
+  z-index: 1;
+  animation: fadeIn 1s;
+}
+.polaroid-img {
+  background: #fff;
+  padding: 18px 18px 46px 18px;
+  border: 2px solid #f6f6f6;
+  box-shadow: 0 6px 22px rgba(0,0,0,0.24), 0 4px 7px rgba(0,0,0,0.07);
+  border-radius: 10px;
+  width: 84%;
+  max-width: 290px;
+  height: 210px;
+  object-fit: cover;
+  margin-bottom: 0;
+}
+.polaroid-caption {
+  background: #fff;
+  color: #e75480;
+  font-family: 'Pacifico', cursive;
+  font-size: 1.3em;
+  width: 84%;
+  max-width: 290px;
+  padding: 10px 0 16px 0;
+  text-align: center;
+  box-shadow: 0 2px 8px rgba(0,0,0,0.07);
+  border-radius: 0 0 10px 10px;
+  letter-spacing: 2px;
+  margin-top: -38px;
+}
+@keyframes fadeIn {
+  from { opacity: 0; }
+  to { opacity: 1; }
+}
+</style>
+<script>
+const polaroids = document.querySelectorAll('#slideshow .polaroid-slide');
+let polaroidIdx = 0;
+function showPolaroid(idx) {
+  polaroids.forEach((slide, i) => slide.classList.toggle('active', i === idx));
+}
+setInterval(() => {
+  polaroidIdx = (polaroidIdx + 1) % polaroids.length;
+  showPolaroid(polaroidIdx);
+}, 3200);
+showPolaroid(polaroidIdx);
+</script>
